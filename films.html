@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Marilyn Monroe — Films</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="main-header">
+    <div class="header-inner container">
+      <div class="logo-wrap"><img src="logo.png" alt="Logo" class="logo" loading="lazy"></div>
+      <h1 class="site-title">MARILYN MONROE</h1>
+      <nav>
+        <ul class="nav-menu">
+          <li><a href="index.html">HOME</a></li>
+          <li><a href="bio.html">BIO</a></li>
+          <li><a href="films.html" class="active">FILMS</a></li>
+          <li><a href="awards.html">AWARDS</a></li>
+          <li><a href="support.html">SUPPORT</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main container my-4">
+    <h1 class="section-title mb-3">Filmography</h1>
+
+    <!-- search + add -->
+    <div class="d-flex gap-3 mb-4">
+      <input id="filmSearch" type="search" class="form-control" placeholder="Search films (real-time)">
+      <button id="openAddModal" class="btn btn-outline-primary">Add film</button>
+    </div>
+
+    <!-- CRUD table (rendered by js) -->
+    <div class="table-responsive mb-4">
+      <table class="table table-bordered" id="moviesTable">
+        <thead class="table-light">
+          <tr>
+            <th>Title</th>
+            <th>Year</th>
+            <th>Category</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- rows injected by js (initial dataset included in js/scripts.js) -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- cards/gallery of films (keeps visual list) -->
+    <section class="films-section">
+      <h2 class="h4 mb-3">Featured Films</h2>
+      <div class="films-grid" id="filmsGrid">
+        <a href="https://www.imdb.com/title/tt0045810/" target="_blank" class="film-card" data-title="Gentlemen Prefer Blondes">
+          <img src="JPB.jpg" alt="Gentlemen Prefer Blondes" loading="lazy">
+          <div class="film-info">
+            <div class="film-title">Gentlemen Prefer Blondes</div>
+            <div class="film-year">(1953)</div>
+            <div class="film-desc">Monroe shines as Lorelei Lee in this musical comedy.</div>
+          </div>
+        </a>
+
+        <a href="https://www.imdb.com/title/tt0048605/" target="_blank" class="film-card" data-title="The Seven Year Itch">
+          <img src="TSYI.jpg" alt="The Seven Year Itch" loading="lazy">
+          <div class="film-info">
+            <div class="film-title">The Seven Year Itch</div>
+            <div class="film-year">(1955)</div>
+            <div class="film-desc">Iconic subway scene and classic performance.</div>
+          </div>
+        </a>
+
+        <a href="https://www.imdb.com/title/tt0053291/" target="_blank" class="film-card" data-title="Some Like It Hot">
+          <img src="SLIH.png" alt="Some Like It Hot" loading="lazy">
+          <div class="film-info">
+            <div class="film-title">Some Like It Hot</div>
+            <div class="film-year">(1959)</div>
+            <div class="film-desc">A landmark comedy and one of her greatest roles.</div>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Add / Edit Modal (Bootstrap) -->
+  <div class="modal fade" id="movieModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <form id="movieForm" class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="movieModalLabel">Add Film</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="movieIndex">
+          <div class="mb-3">
+            <label class="form-label">Title</label>
+            <input id="movieTitle" type="text" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Year</label>
+            <input id="movieYear" type="number" class="form-control" required min="1800" max="2099">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Category</label>
+            <input id="movieCategory" type="text" class="form-control" required>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="site-footer mt-4">
+    <div class="footer-inner container text-center">
+      <p>© 2025 Mordvintseva Diana MT-2405</p>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/scripts.js"></script>
+</body>
+</html>

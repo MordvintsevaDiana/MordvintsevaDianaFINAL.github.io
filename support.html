@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Marilyn Monroe — Support</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="main-header">
+    <div class="header-inner container">
+      <div class="logo-wrap"><img src="logo.png" alt="Logo" class="logo" loading="lazy"></div>
+      <h1 class="site-title">Marlyn Monroe</h1>
+      <nav>
+        <ul class="nav-menu">
+          <li><a href="index.html">HOME</a></li>
+          <li><a href="bio.html">BIO</a></li>
+          <li><a href="films.html">FILMS</a></li>
+          <li><a href="awards.html">AWARDS</a></li>
+          <li><a href="support.html" class="active">SUPPORT</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container my-4">
+    <h2>Contact / Support</h2>
+    <p class="lead">If you have comments about the project — write here.</p>
+
+    <form id="contactForm" novalidate>
+      <div class="mb-3">
+        <label for="nameInput" class="form-label">Your name</label>
+        <input id="nameInput" type="text" class="form-control" placeholder="Your name" required>
+        <div class="invalid-feedback">Name is required.</div>
+      </div>
+
+      <div class="mb-3">
+        <label for="emailInput" class="form-label">Your email</label>
+        <input id="emailInput" type="email" class="form-control" placeholder="Your email" required>
+        <div class="invalid-feedback">Please enter a valid email.</div>
+      </div>
+
+      <div class="mb-3">
+        <label for="messageInput" class="form-label">Message</label>
+        <textarea id="messageInput" class="form-control" rows="5" placeholder="Your message" required></textarea>
+        <div class="invalid-feedback">Message is required.</div>
+      </div>
+
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <label for="passwordInput" class="form-label">Create password (demo)</label>
+          <input id="passwordInput" type="password" class="form-control" placeholder="Password">
+          <small id="passwordStrength" class="form-text"></small>
+        </div>
+        <div class="col-md-6">
+          <label for="passwordConfirm" class="form-label">Confirm password</label>
+          <input id="passwordConfirm" type="password" class="form-control" placeholder="Confirm password">
+          <div class="invalid-feedback">Passwords do not match.</div>
+        </div>
+      </div>
+
+      <button id="sendBtn" type="submit" class="btn btn-primary">Send message</button>
+    </form>
+
+    <!-- success block (injected/controlled by js/scripts.js) -->
+    <div id="formMessage" class="mt-4" aria-live="polite"></div>
+  </main>
+
+  <footer class="site-footer mt-4">
+    <div class="footer-inner container text-center">
+      <p>© 2025 Mordvintseva Diana MT-2405</p>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/scripts.js"></script>
+</body>
+</html>

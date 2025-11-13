@@ -1,0 +1,47 @@
+/* Main animation only for content, not for header and footer */
+main, .content, .films-grid, .container, section {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 0.6s ease forwards;
+  animation-delay: 0.15s;
+}
+
+/* Film cards */
+.films-grid .film-card {
+  opacity: 0;
+  transform: translateY(25px);
+  animation: slideUp 0.6s ease-out forwards;
+  animation-delay: 0.25s;
+}
+
+/* Navbar and footer — no animations, visible immediately */
+.navbar, footer {
+  opacity: 1 !important;
+  transform: none !important;
+  animation: none !important;
+}
+
+/* Keyframes */
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Smooth transitions for images */
+img {
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+img:hover {
+  transform: scale(1.02);
+  opacity: 0.95;
+}
